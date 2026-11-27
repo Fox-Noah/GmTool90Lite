@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    90轻装GM工具 —— 独立桌面版（115 版界面）。
+    与 GmTool90CN（浏览器面板）完全分离：本项目不引用、不修改 GmTool90CN，
+    GmService90 / ItemCatalog / MySqlCompat 等为同源文件的独立副本。
+
+    形态：WinForms 窗口 + WebView2（系统自带 Edge 内核）渲染内嵌页面，
+          进程内 Kestrel 只监听 127.0.0.1 的随机空闲端口。
+          双击 exe 即用，不打开浏览器、没有地址栏和标签页。
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>GmTool90CN</RootNamespace>
+    <AssemblyName>GmTool90Lite</AssemblyName>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Product>90轻装GM工具</Product>
+    <AssemblyTitle>90轻装GM工具</AssemblyTitle>
+    <Company>local</Company>
+    <Version>1.0.0</Version>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Kestrel / 静态文件 -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- MySQL 驱动（影子适配层内包，业务代码仍走 Microsoft.Data.Sqlite 命名空间） -->
+    <PackageReference Include="MySqlConnector" Version="2.4.0" />
+    <!-- 桌面窗口的渲染内核（不依赖用户装浏览器，但要系统 WebView2 运行时） -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="config.ini" LogicalName="GmTool90CN.config.ini" />
+    <!--
+      前端三件套（index.html / style.css / app.js）同时以嵌入资源打进 exe：
+      这样成品目录里没有 wwwroot 也不会白屏。磁盘上的 wwwroot 仅作开发期覆盖用。
+    -->
+    <EmbeddedResource Include="wwwroot\**" LogicalName="web.%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="wwwroot\**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <!-- MySQL 后端占位标记：只为让 GmConfig90 的 File.Exists 探测命中，内容不会被读取 -->
+    <None Include="dnf90.db" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="CopyDefaultConfigToBuildOutput" AfterTargets="Build" Condition="!Exists('$(OutDir)config.ini')">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\config.ini" DestinationFiles="$(OutDir)config.ini" />
+  </Target>
+  <Target Name="CopyDefaultConfigToPublishOutput" AfterTargets="Publish" Condition="!Exists('$(PublishDir)config.ini')">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\config.ini" DestinationFiles="$(PublishDir)config.ini" />
+  </Target>
+
+</Project>

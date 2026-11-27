@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>90轻装GM工具</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img class="logo" src="logo.png" alt="" draggable="false">
+    <div>
+      <h1>90CN · 轻装上阵 · GM工具</h1>
+      <div class="meta">风会指引你前进的路</div>
+    </div>
+  </div>
+  <label class="pick">账号
+    <select id="account"><option value="">载入中…</option></select>
+  </label>
+  <label class="pick">角色
+    <select id="character"><option value="">请选择角色</option></select>
+  </label>
+  <div class="spacer"></div>
+  <div class="meta right" id="meta">载入中…</div>
+  <div class="winctl" id="winctl">
+    <button type="button" class="wc" id="wc-min" title="最小化">─</button>
+    <button type="button" class="wc" id="wc-max" title="最大化">▢</button>
+    <button type="button" class="wc close" id="wc-close" title="关闭">✕</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="tabs">
+    <div class="side-head">功能菜单</div>
+    <button type="button" data-tab="stats" class="active">角色属性</button>
+    <button type="button" data-tab="bag">背包装备</button>
+    <button type="button" data-tab="grant-equip">装备发放</button>
+    <button type="button" data-tab="grant-item">物品发放</button>
+    <button type="button" data-tab="grant-pet">宠物发放</button>
+    <button type="button" data-tab="grant-avatar">时装搭配</button>
+    <button type="button" data-tab="history">操作记录</button>
+    <button type="button" data-tab="settings">设置</button>
+    <div class="side-foot">
+      <button type="button" class="ghost side-act" id="reconnect">重新连接</button>
+      <button type="button" class="side-act" id="refresh">刷新数据</button>
+      <div class="side-tip">账号 / 角色选择会记在本机，下次打开自动恢复。</div>
+    </div>
+  </nav>
+
+  <div class="content">
+    <section class="head">
+      <div>
+        <h2 id="pageTitle">角色属性</h2>
+        <div class="sub" id="pageSub">账号、角色与游戏资产</div>
+      </div>
+    </section>
+
+    <div class="charbar" id="charbar">尚未选择角色</div>
+
+    <main id="view"><div class="card">载入中…</div></main>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
